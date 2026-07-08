@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mission Control - FIFA World Cup 2026</title>
+    <meta
+      name="description"
+      content="Mission Control — unified logistics, spatial analysis, and security operations dashboard for the FIFA World Cup 2026."
+    />
+
+    <!--
+      Security headers are delivered via HTTP response headers, never via
+      <meta http-equiv> tags. See vite.config.ts for the authoritative list
+      and the rationale (parameters/02_security.md — "Security Headers").
+
+      Why not <meta>:
+      - Content-Security-Policy via <meta> is static, so it cannot carry a
+        per-request nonce. With script-src 'self' it blocks Vite's React
+        Fast Refresh preamble (an inline <script> injected in dev), causing
+        "@vitejs/plugin-react can't detect preamble" and a blank page. The
+        dev server instead issues a nonce-based CSP header that allows the
+        preamble without 'unsafe-inline'.
+      - X-Frame-Options, X-Content-Type-Options and Permissions-Policy are
+        HTTP-only directives; browsers ignore them in <meta> and emit a
+        console warning. They are set as HTTP headers by the dev server and
+        must be mirrored by the production host (Cloud Run) at the edge.
+      - frame-ancestors is also HTTP-only and is ignored inside <meta>.
+
+      Production host (Cloud Run) MUST set at the edge:
+        Content-Security-Policy: default-src 'self'; script-src 'self';
+          style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+          font-src 'self' https://fonts.gstatic.com;
+          img-src 'self' data: blob: https://lh3.googleusercontent.com;
+          connect-src 'self'; object-src 'none'; base-uri 'self';
+          form-action 'self'; frame-ancestors 'none';
+        X-Frame-Options: DENY
+        X-Content-Type-Options: nosniff
+        Referrer-Policy: strict-origin-when-cross-origin
+        Permissions-Policy: camera=(), microphone=(), geolocation=(), ...
+        Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+      (Production emits only external, hashed bundles — no inline scripts —
+      so script-src 'self' is fully strict with no nonce and no unsafe-inline.)
+    -->
+
+    <!-- Only share the origin on cross-origin requests; never the full URL.
+         <meta name="referrer"> is one of the few directives browsers honour
+         via <meta>, so it is kept here as defence-in-depth alongside the
+         Referrer-Policy HTTP header. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Favicon (served from /public by Vite in dev, copied to dist root in build) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts Inter & Material Symbols Outlined -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
+  </head>
+  <body class="bg-[#f9f9ff] text-[#191c23] min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
