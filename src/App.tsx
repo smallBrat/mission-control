@@ -67,33 +67,24 @@ export default function App() {
     ),
   );
 
-  const handleLaunchControl = () => {
-    setActiveTab('assistant');
-    showToast('Operational control console launched successfully.');
-  };
+const handleActionWithToast = (
+     tabToSet: Tab | null,
+     toastMessage: string,
+     additionalAction: () => void = () => {}
+   ) => {
+     if (tabToSet !== null) {
+       setActiveTab(tabToSet);
+     }
+     additionalAction();
+     showToast(toastMessage);
+   };
 
-  const handleGlobalReport = () => {
-    globalBrief.open();
-    showToast('Generating executive tournament brief with Gemini…');
-  };
-
-  const handleSupportClick = () => {
-    showToast('Opening the FIFA Operations Support directory (simulated in this demo).');
-  };
-
-  const handleLiveFeedClick = () => {
-    showToast('Live CCTV telemetry feed is simulated in this demo — no live video is streamed.');
-  };
-
-  const handleAlertsClick = () => {
-    setActiveTab('incidents');
-    showToast('Active security incident logs filtered.');
-  };
-
-  const handleNotificationClick = () => {
-    setActiveTab('incidents');
-    showToast('Opening central alert feed log files.');
-  };
+   const handleLaunchControl = () => handleActionWithToast('assistant', 'Operational control console launched successfully.');
+   const handleGlobalReport = () => handleActionWithToast(null, 'Generating executive tournament brief with Gemini…', () => globalBrief.open());
+   const handleSupportClick = () => handleActionWithToast(null, 'Opening the FIFA Operations Support directory (simulated in this demo).');
+   const handleLiveFeedClick = () => handleActionWithToast(null, 'Live CCTV telemetry feed is simulated in this demo — no live video is streamed.');
+   const handleAlertsClick = () => handleActionWithToast('incidents', 'Active security incident logs filtered.');
+   const handleNotificationClick = () => handleActionWithToast('incidents', 'Opening central alert feed log files.');
 
   const renderTabContent = () => {
     switch (activeTab) {
