@@ -75,5 +75,3 @@ export const useAIBrief = (
 
   return { isOpen, isLoading, content, error, open, close };
 };
-
-export default useAIBrief;

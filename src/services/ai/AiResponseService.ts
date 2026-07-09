@@ -60,13 +60,6 @@ export interface GenerateReplyOptions {
   signal?: AbortSignal;
 }
 
-/** Re-export so existing imports keep resolving. */
-export interface ResponseTemplate {
-  text: string;
-  cardType?: Message['cardType'];
-  cardData?: Message['cardData'];
-}
-
 export interface DensityCardPayload {
   peakDensity: string;
   suggestedAction: string;
